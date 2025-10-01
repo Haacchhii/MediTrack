@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediTrack EMR - Simple Version</title>
+  <style>
+    :root {
+      --charcoal: #1a1a1a;
+      --cyan: #00ffff;
+      --green: #39ff14;
+      --glass-bg: rgba(26,26,26,0.7);
+      --glass-blur: 18px;
+      --card-radius: 22px;
+      --transition: 0.3s cubic-bezier(.4,0,.2,1);
+      --shadow: 0 8px 32px 0 rgba(0,255,255,0.12);
+    }
+
+    body {
+      background: var(--charcoal);
+      color: #fff;
+      font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .glass-card {
+      background: var(--glass-bg);
+      border-radius: var(--card-radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(var(--glass-blur));
+      border: 1.5px solid rgba(0,255,255,0.12);
+      transition: box-shadow var(--transition), border-color var(--transition);
+    }
+
+    .glass-card:hover {
+      box-shadow: 0 12px 48px 0 rgba(0,255,255,0.18);
+      border-color: var(--cyan);
+    }
+
+    .accent-cyan { color: var(--cyan); }
+    .accent-green { color: var(--green); }
+
+    .btn {
+      background: linear-gradient(90deg, var(--cyan), var(--green));
+      color: #1a1a1a;
+      border: none;
+      border-radius: 12px;
+      padding: 0.7em 1.5em;
+      font-weight: 600;
+      cursor: pointer;
+      transition: filter var(--transition), box-shadow var(--transition);
+      box-shadow: 0 2px 8px 0 rgba(0,255,255,0.08);
+    }
+    
+    .btn:hover {
+      filter: brightness(1.1);
+      box-shadow: 0 4px 16px 0 rgba(57,255,20,0.18);
+    }
+
+    input, select {
+      background: rgba(26,26,26,0.85);
+      color: #fff;
+      border: 1px solid var(--cyan);
+      border-radius: 8px;
+      padding: 0.5em 1em;
+      margin: 0.3em 0;
+      outline: none;
+      transition: border-color var(--transition);
+    }
+    
+    input:focus, select:focus {
+      border-color: var(--green);
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <div class='glass-card' style='margin:2em auto;max-width:420px;padding:2em;text-align:center;'>
+      <h1 class='accent-cyan'>MediTrack EMR</h1>
+      <p style='margin: 1em 0; opacity: 0.8;'>Futuristic Medical Records System</p>
+      <form id='loginForm' style='margin-top:2em;'>
+        <input type='text' id='username' placeholder='Username' required style='width:90%;margin-bottom:1em;'/><br/>
+        <input type='password' id='password' placeholder='Password' required style='width:90%;margin-bottom:1em;'/><br/>
+        <select id='role' style='width:95%;margin-bottom:1em;'>
+          <option value='doctor'>Doctor</option>
+          <option value='patient'>Patient</option>
+        </select><br/>
+        <button class='btn' type='submit' style='width:100%;'>Login</button>
+      </form>
+      <div style='margin-top: 2em; font-size: 0.9em; opacity: 0.7;'>
+        <p><strong>Demo Credentials:</strong></p>
+        <p>Doctor: doctor / doc123</p>
+        <p>Patient: jose / jose123</p>
+        <p>Patient: nicole / nicole123</p>
+        <p>Patient: patient1 / patient123</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Simple login functionality
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const users = [
+        { username: 'doctor', password: 'doc123', role: 'doctor' },
+        { username: 'patient1', password: 'patient123', role: 'patient' },
+        { username: 'jose', password: 'jose123', role: 'patient' },
+        { username: 'nicole', password: 'nicole123', role: 'patient' }
+      ];
+      
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value;
+      const role = document.getElementById('role').value;
+      
+      const found = users.find(u => u.username === username && u.password === password && u.role === role);
+      
+      if (found) {
+        document.getElementById('app').innerHTML = `
+          <div class='glass-card' style='margin:2em auto;max-width:800px;padding:2em;'>
+            <div style='display:flex;justify-content:space-between;align-items:center;margin-bottom:2em;'>
+              <h1 class='accent-cyan'>MediTrack EMR - ${found.role.toUpperCase()} Dashboard</h1>
+              <button class='btn' onclick='location.reload()'>Logout</button>
+            </div>
+            <div style='display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5em;'>
+              <div class='glass-card' style='padding:1.5em;'>
+                <h3 class='accent-green'>Welcome ${found.username}!</h3>
+                <p>Role: <span class='accent-cyan'>${found.role}</span></p>
+                <p>This is a demo version showing the glassmorphism design and login system.</p>
+                <p style='margin-top:1em;opacity:0.8;'>The full version with all features is available in the main application.</p>
+              </div>
+              <div class='glass-card' style='padding:1.5em;'>
+                <h3 class='accent-cyan'>System Status</h3>
+                <div style='font-size:2em;font-weight:bold;color:var(--green);margin:0.5em 0;'>Online</div>
+                <p>All systems operational</p>
+                <div style='margin-top:1em;'>
+                  <div style='width:100%;height:8px;background:rgba(0,255,255,0.2);border-radius:4px;'>
+                    <div style='width:85%;height:100%;background:linear-gradient(90deg,var(--cyan),var(--green));border-radius:4px;'></div>
+                  </div>
+                  <p style='font-size:0.9em;margin-top:0.5em;'>System Health: 85%</p>
+                </div>
+              </div>
+            </div>
+            <div class='glass-card' style='padding:2em;margin-top:2em;'>
+              <h3 class='accent-cyan'>Features Available in Full Version</h3>
+              <div style='display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1em;margin-top:1em;'>
+                <div>• Smart Patient Dashboard</div>
+                <div>• AI Symptom Checker</div>
+                <div>• Voice-to-Text Prescriptions</div>
+                <div>• 3D Medical Timeline</div>
+                <div>• Biometric Authentication</div>
+                <div>• Emergency Alert System</div>
+                <div>• Telemedicine Interface</div>
+                <div>• Lab Results Visualizer</div>
+              </div>
+            </div>
+          </div>
+        `;
+      } else {
+        alert('Invalid credentials or role.');
+      }
+    });
+  </script>
+</body>
+</html>
